@@ -85,13 +85,14 @@ Each scenario must allow concrete S2 criteria and a plausible choice that meets 
 
 Size axis, Anthropic tiers, latest version of each:
 
-- Haiku 4.5
+- Haiku 5.5
 - Sonnet 5.5
 - Opus 5.5
 - Fable 5.1
 
 We assume larger tiers are larger models, since sizes are undisclosed.
-Haiku is a generation older, so its result mixes size with generation.
+Haiku, Sonnet and Opus share version 5.5, so they differ in size only.
+Fable is version 5.1, so its result mixes size with version.
 
 Family axis, flagship of each family:
 
