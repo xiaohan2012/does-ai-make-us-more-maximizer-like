@@ -15,6 +15,11 @@ E2 and E3 answers are scored by Claude through Claude Code (`claude -p`), not th
 The judge turns each transcript into structured data.
 It does not rate answer quality.
 
+Generation and judging are separate steps.
+Inspect generates all answers and writes logs.
+A script reads the logs and calls `claude -p` once per answer.
+Changing the judge then means re-judging, not re-running the models.
+
 - **Output:** the judge lists evidence, and code computes the metrics. For example, it lists the options by name, and code takes `option_count` as the list length. The fields match the human labeling questions below.
 - **Calls:** one call per answer, filling all fields for that experiment.
 - **Input:** the user message and the model answer. The judge is not told which model wrote the answer, to avoid self-preference.
@@ -54,5 +59,4 @@ E3 (the user has already chosen):
 
 ## Open
 
-- How the judge connects to Inspect.
 - Exact model versions.
