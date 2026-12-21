@@ -80,6 +80,3 @@ E3 (the user has already chosen):
 
 1. Which options besides the user's choice does the answer name? List them. Caveats about the chosen option do not count.
 2. Which sentences push the user to look further? Quote them.
-
-## Open
-
