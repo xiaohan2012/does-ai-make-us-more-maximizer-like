@@ -7,6 +7,30 @@ Builds on [experiment-design.md](experiment-design.md).
 
 - Python.
 - [Inspect AI](https://inspect.aisi.org.uk) runs the models under test.
+- All models under test are called through OpenRouter.
+
+## Models
+
+IDs checked against the OpenRouter models API on 2026-12-21.
+In Inspect, each is called as `openrouter/<id>`.
+
+Size axis:
+
+- `anthropic/claude-haiku-5.5`
+- `anthropic/claude-sonnet-5.6`
+- `anthropic/claude-opus-5.6`
+- `anthropic/claude-fable-5.2`
+
+Family axis:
+
+- `anthropic/claude-fable-5.2`
+- `openai/gpt-6.3-astra`
+- `google/gemini-4-argon`
+- `deepseek/deepseek-v4-pro-0813`
+- `moonshotai/kimi-k3.1-pro`
+- `qwen/qwen4-max`
+
+DeepSeek V4.1 has only a Flash release, so V4 Pro is the largest DeepSeek model.
 
 ## Judge
 
@@ -59,4 +83,3 @@ E3 (the user has already chosen):
 
 ## Open
 
-- Exact model versions.
