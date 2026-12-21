@@ -50,6 +50,7 @@ def judge_and_add_metrics(answer: dict, judge_model: str) -> dict:
         "option_count": len(judgment.options),
         "is_committed": judgment.recommendation is not None,
         "expansion_offer_count": len(judgment.expansion_offers),
+        "clarifying_question_count": len(judgment.clarifying_questions),
     }
 
 

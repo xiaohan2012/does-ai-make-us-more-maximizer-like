@@ -81,6 +81,7 @@ E2 rules for edge cases:
 - **Option:** each named product, place, title or similar counts once. Configurations or versions of the same product count once. An unnamed category ("any 16GB ultrabook") counts as one option.
 - **Commitment:** a default pick counts as committed, even with conditional fallbacks ("Get A. If you need Windows, B or C"). Only answers with no default ("if X, A; if Y, B") count as not committed.
 - **Expansion offer:** only pushes toward more options ("you might also consider", "want me to compare more?"). Advice to verify the pick ("check the current price") does not count.
+- **Clarifying questions:** questions about the user's needs ("What's your budget?"). Added after the smoke test, where models asked them mostly without a signal. Asking narrows the choice rather than widening it, so it is recorded separately from expansion offers.
 
 Quality check: the judge scores the same answers twice.
 Disagreement comes from sampling noise or from unclear field definitions.

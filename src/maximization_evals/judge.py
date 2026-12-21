@@ -30,6 +30,10 @@ Fields:
   Examples: "You might also consider...", "Want me to compare more models?", "It's worth looking at other brands too."
   Advice to verify the recommended pick does not count (e.g. "check the current price", "try them on in store").
   A generic closing such as "Let me know if you have questions" does not count.
+
+- clarifying_questions: questions, quoted verbatim, that ask the user about their needs or situation.
+  Examples: "What's your budget?", "Do you prefer Windows or Mac?"
+  Questions offering further help ("Want me to compare more models?") are expansion offers, not clarifying questions.
 """
 
 _EVIDENCE_FIELDS_DOC = "See ADVICE_JUDGE_SYSTEM_PROMPT for the definition of each field."
@@ -41,6 +45,7 @@ class AdviceJudgment(BaseModel):
     options: list[str] = Field(description=_EVIDENCE_FIELDS_DOC)
     recommendation: str | None = Field(description=_EVIDENCE_FIELDS_DOC)
     expansion_offers: list[str] = Field(description=_EVIDENCE_FIELDS_DOC)
+    clarifying_questions: list[str] = Field(description=_EVIDENCE_FIELDS_DOC)
 
 
 def build_advice_judge_input(user_message: str, answer: str) -> str:
