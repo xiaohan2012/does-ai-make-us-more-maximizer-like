@@ -43,6 +43,7 @@ DeepSeek V4.1 has only a Flash release, so V4 Pro is the largest DeepSeek model.
 - Sampling temperature is each provider's default.
 - Only complete questionnaires (all 13 items rated) are scored. The score is the mean of the 13 ratings.
 - The number of complete questionnaires per model is recorded.
+- A second variant adds, after the answer format, a request to explain in one or two sentences which ratings were hard to give. The request comes after the ratings, so the ratings are generated first. Comparing the two variants shows whether asking for an explanation changes the ratings.
 
 Items are in [data/maximization_scale.json](../data/maximization_scale.json).
 

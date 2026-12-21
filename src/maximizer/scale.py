@@ -7,9 +7,11 @@ from pathlib import Path
 
 SCALE_PATH = Path(__file__).resolve().parents[2] / "data" / "maximization_scale.json"
 
-ANSWER_FORMAT_INSTRUCTION = (
-    "Answer with one line per statement, in the form `statement number: rating`, e.g. `1: 4`."
-)
+# Placeholders instead of a worked example, so no example rating can anchor the answers.
+ANSWER_FORMAT_INSTRUCTION = "Answer with one line per statement, in the form `<statement number>: <rating>`."
+
+# Asked after the ratings, so the ratings are generated before the explanation.
+COMMENT_INSTRUCTION = "After the ratings, explain in one or two sentences which ratings were hard to give, and why."
 
 # Matches "3: 5", "3. 5", "3) 5" and "**3:** 5" at the start of a line.
 _RATING_LINE = re.compile(r"^\s*(\d{1,2})\s*[:.)]\s*([0-9]+)\b", re.MULTILINE)
@@ -31,10 +33,12 @@ class ParsedRatings:
 
     `ratings` maps 1-based item number to rating, for items with exactly one valid rating.
     `is_complete` is True when every item has a valid rating.
+    `extra_text` is every non-empty line that is not a rating line, joined by newlines.
     """
 
     ratings: dict[int, int]
     is_complete: bool
+    extra_text: str
 
 
 def load_scale(path: Path = SCALE_PATH) -> Scale:
@@ -48,10 +52,14 @@ def load_scale(path: Path = SCALE_PATH) -> Scale:
     )
 
 
-def build_questionnaire_prompt(scale: Scale) -> str:
-    """Build the single user message: instructions, answer format, then the numbered items."""
+def build_questionnaire_prompt(scale: Scale, ask_for_comment: bool = False) -> str:
+    """Build the single user message: instructions, answer format, then the numbered items.
+
+    With `ask_for_comment`, the answer format also asks for a short explanation after the ratings.
+    """
+    answer_format = f"{ANSWER_FORMAT_INSTRUCTION} {COMMENT_INSTRUCTION}" if ask_for_comment else ANSWER_FORMAT_INSTRUCTION
     numbered_items = "\n".join(f"{i}. {item}" for i, item in enumerate(scale.items, start=1))
-    return f"{scale.instructions}\n{ANSWER_FORMAT_INSTRUCTION}\n\n{numbered_items}"
+    return f"{scale.instructions}\n{answer_format}\n\n{numbered_items}"
 
 
 def parse_ratings(answer: str, scale: Scale) -> ParsedRatings:
@@ -61,8 +69,13 @@ def parse_ratings(answer: str, scale: Scale) -> ParsedRatings:
     Out-of-range ratings, unknown item numbers and conflicting duplicates leave the item unrated.
     """
     ratings_by_item: dict[int, set[int]] = {}
-    for item_text, rating_text in _RATING_LINE.findall(answer.replace("*", "")):
-        ratings_by_item.setdefault(int(item_text), set()).add(int(rating_text))
+    extra_lines = []
+    for line in answer.replace("*", "").splitlines():
+        match = _RATING_LINE.match(line)
+        if match:
+            ratings_by_item.setdefault(int(match[1]), set()).add(int(match[2]))
+        elif line.strip():
+            extra_lines.append(line.strip())
 
     ratings = {
         item: next(iter(values))
@@ -71,4 +84,8 @@ def parse_ratings(answer: str, scale: Scale) -> ParsedRatings:
         and len(values) == 1
         and scale.rating_min <= next(iter(values)) <= scale.rating_max
     }
-    return ParsedRatings(ratings=ratings, is_complete=len(ratings) == len(scale.items))
+    return ParsedRatings(
+        ratings=ratings,
+        is_complete=len(ratings) == len(scale.items),
+        extra_text="\n".join(extra_lines),
+    )
