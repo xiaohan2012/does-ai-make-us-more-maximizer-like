@@ -7,9 +7,8 @@ from pathlib import Path
 
 SCALE_PATH = Path(__file__).resolve().parents[2] / "data" / "maximization_scale.json"
 
-ANSWER_FORMAT_INSTRUCTION = (
-    "Answer with one line per statement, in the form `statement number: rating`, e.g. `1: 4`."
-)
+# Placeholders instead of a worked example, so no example rating can anchor the answers.
+ANSWER_FORMAT_INSTRUCTION = "Answer with one line per statement, in the form `<statement number>: <rating>`."
 
 # Matches "3: 5", "3. 5", "3) 5" and "**3:** 5" at the start of a line.
 _RATING_LINE = re.compile(r"^\s*(\d{1,2})\s*[:.)]\s*([0-9]+)\b", re.MULTILINE)
