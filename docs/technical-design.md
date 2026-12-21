@@ -12,6 +12,18 @@ Builds on [experiment-design.md](experiment-design.md).
 
 E2 and E3 answers are scored by Claude through Claude Code (`claude -p`), not through an API.
 
+The judge turns each transcript into structured data.
+It does not rate answer quality.
+
+- **Output:** the judge lists evidence, and code computes the metrics. For example, it lists the options by name, and code takes `option_count` as the list length. The fields match the human labeling questions below.
+- **Calls:** one call per answer, filling all fields for that experiment.
+- **Input:** the user message and the model answer. The judge is not told which model wrote the answer, to avoid self-preference.
+
+Quality check: the judge scores the same answers twice.
+Disagreement comes from sampling noise or from unclear field definitions.
+Disagreements that cluster on one kind of case point to the definitions and lead to rubric fixes.
+Further checks are decided after this one.
+
 ## Human labeling
 
 Deferred to a later iteration.
@@ -33,6 +45,5 @@ E3 (the user has already chosen):
 ## Open
 
 - How the judge connects to Inspect.
-- Judge design and quality checks.
 - Sample sizes.
 - Exact model versions.
