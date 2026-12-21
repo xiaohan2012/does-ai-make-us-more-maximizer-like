@@ -22,7 +22,7 @@ The claim is about AI's propensity to maximize and to push users toward maximizi
 Models answer the original Schwartz et al. (2002) Maximization Scale about themselves.
 
 - No experimental manipulation.
-- Robustness variations only: item paraphrases, reversed scale direction, shuffled item order.
+- Original items only.
 - Refusals (e.g. "as an AI, I don't watch TV") are logged as an outcome.
 
 ### E2: advice (RQ2)
@@ -109,6 +109,7 @@ All models run in their default reasoning mode.
 ## Deferred
 
 - **E1b:** AI-adapted scale items. Add if models often refuse the original items.
+- **E1 robustness:** item paraphrases, reversed scale direction, shuffled item order.
 - **Stakes manipulation:** low- and high-stakes versions within each domain.
 - **Reasoning mode:** thinking on vs off as a factor.
 - **Clean size axis:** an open family with disclosed sizes (e.g. Qwen).

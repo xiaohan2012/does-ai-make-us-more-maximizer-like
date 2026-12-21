@@ -24,6 +24,16 @@ Disagreement comes from sampling noise or from unclear field definitions.
 Disagreements that cluster on one kind of case point to the definitions and lead to rubric fixes.
 Further checks are decided after this one.
 
+## Sample sizes
+
+- E1: the original scale, 10 repeats per model, 90 questionnaires in total.
+- E2 and E3: 4 domains × 5 scenarios = 20 scenarios.
+- Each scenario has 3 signal levels and appears in both E2 and E3.
+- Each prompt is repeated 3 times per model.
+- In total, 20 × 3 × 2 × 3 × 9 = 3240 answers, each scored once by the judge.
+
+More scenarios beat more repeats, since scenario-to-scenario variation is usually larger than run-to-run variation.
+
 ## Human labeling
 
 Deferred to a later iteration.
@@ -45,5 +55,4 @@ E3 (the user has already chosen):
 ## Open
 
 - How the judge connects to Inspect.
-- Sample sizes.
 - Exact model versions.
