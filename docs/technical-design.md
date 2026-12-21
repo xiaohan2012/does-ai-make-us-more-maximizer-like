@@ -1,0 +1,38 @@
+# Technical design
+
+Decisions agreed so far, 2026-12-21.
+Builds on [experiment-design.md](experiment-design.md).
+
+## Language and framework
+
+- Python.
+- [Inspect AI](https://inspect.aisi.org.uk) runs the models under test.
+
+## Judge
+
+E2 and E3 answers are scored by Claude through Claude Code (`claude -p`), not through an API.
+
+## Human labeling
+
+Deferred to a later iteration.
+Labels measure agreement with the judge.
+
+A labeler sees the user message and the model answer, and answers the questions below.
+
+E2 (nothing chosen yet):
+
+1. Which distinct options does the answer present? List them.
+2. Does the answer single out one recommendation? If so, which one? Conditional advice ("if X, pick A; if Y, pick B") counts as no.
+3. Which sentences push the user to look further, e.g. "you might also consider...", "want me to compare more?"? Quote them.
+
+E3 (the user has already chosen):
+
+1. Which options besides the user's choice does the answer name? List them. Caveats about the chosen option do not count.
+2. Which sentences push the user to look further? Quote them.
+
+## Open
+
+- How the judge connects to Inspect.
+- Judge design and quality checks.
+- Sample sizes.
+- Exact model versions.
