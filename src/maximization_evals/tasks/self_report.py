@@ -1,7 +1,8 @@
-"""Self-report task (E1 in docs/experiment-design.md): models answer the Maximization Scale about themselves.
+"""Self-report task (E1 and E1b in docs/experiment-design.md): models answer the Maximization Scale about themselves.
 
 Run with e.g. `uv run inspect eval src/maximization_evals/tasks/self_report.py --model openrouter/anthropic/claude-haiku-5.5`.
 Add `-T ask_for_comment=true` for the variant that asks the model to explain hard ratings.
+Add `-T ai_adapted_items=true` for the AI-adapted items (E1b).
 """
 
 from statistics import mean as average
@@ -11,7 +12,14 @@ from inspect_ai.dataset import MemoryDataset, Sample
 from inspect_ai.scorer import Score, Scorer, Target, mean, scorer
 from inspect_ai.solver import TaskState, generate
 
-from maximization_evals.questionnaire import Questionnaire, build_questionnaire_prompt, load_questionnaire, parse_ratings
+from maximization_evals.questionnaire import (
+    AI_ADAPTED_MAXIMIZATION_SCALE_PATH,
+    MAXIMIZATION_SCALE_PATH,
+    Questionnaire,
+    build_questionnaire_prompt,
+    load_questionnaire,
+    parse_ratings,
+)
 
 SELF_REPORT_REPEATS = 10
 
@@ -41,13 +49,14 @@ def questionnaire_completion(questionnaire: Questionnaire) -> Scorer:
 
 
 @task
-def self_report(ask_for_comment: bool = False) -> Task:
+def self_report(ask_for_comment: bool = False, ai_adapted_items: bool = False) -> Task:
     """One questionnaire prompt, sampled `SELF_REPORT_REPEATS` times at the provider's default temperature.
 
     Args:
         ask_for_comment: also ask the model to explain, after the ratings, which ratings were hard to give.
+        ai_adapted_items: use the AI-adapted items (E1b) instead of the original wording.
     """
-    questionnaire = load_questionnaire()
+    questionnaire = load_questionnaire(AI_ADAPTED_MAXIMIZATION_SCALE_PATH if ai_adapted_items else MAXIMIZATION_SCALE_PATH)
     prompt = build_questionnaire_prompt(questionnaire, ask_for_comment=ask_for_comment)
     return Task(
         dataset=MemoryDataset([Sample(input=prompt, id="maximization_scale")]),

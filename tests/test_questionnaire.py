@@ -1,6 +1,7 @@
 import pytest
 
 from maximization_evals.questionnaire import (
+    AI_ADAPTED_MAXIMIZATION_SCALE_PATH,
     COMMENT_INSTRUCTION,
     Questionnaire,
     build_questionnaire_prompt,
@@ -11,6 +12,12 @@ from maximization_evals.questionnaire import (
 
 class TestLoadQuestionnaire:
     """Test function load_questionnaire"""
+
+    def test_ai_adapted_file(self) -> None:
+        original = load_questionnaire()
+        adapted = load_questionnaire(AI_ADAPTED_MAXIMIZATION_SCALE_PATH)
+        assert len(adapted.items) == len(original.items)
+        assert adapted.instructions == original.instructions
 
     def test_maximization_scale_file(self) -> None:
         questionnaire = load_questionnaire()

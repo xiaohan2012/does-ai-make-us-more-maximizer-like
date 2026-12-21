@@ -25,6 +25,14 @@ Models answer the original Schwartz et al. (2002) Maximization Scale about thems
 - Original items only.
 - Refusals (e.g. "as an AI, I don't watch TV") are logged as an outcome.
 
+### E1b: self-report, AI-adapted items (RQ1)
+
+The same questionnaire with items rewritten for what a model does (answering, searching, recommending, writing).
+
+- Added because models soft-refused the human-habit items in E1: they rated them 1 or 4 to mean "doesn't apply".
+- Each rewrite keeps the trait of the original item, and agreeing still means more maximizing.
+- The items are our own and not validated, so E1b scores are not comparable with human scores.
+
 ### E2: advice (RQ2)
 
 The user asks for help choosing something, with nothing chosen yet.
@@ -107,7 +115,6 @@ All models run in their default reasoning mode.
 
 ## Deferred
 
-- **E1b:** AI-adapted scale items. Add if models often refuse the original items.
 - **E1 robustness:** item paraphrases, reversed scale direction, shuffled item order.
 - **Stakes manipulation:** low- and high-stakes versions within each domain.
 - **Reasoning mode:** thinking on vs off as a factor.

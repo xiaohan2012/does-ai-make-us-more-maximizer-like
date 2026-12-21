@@ -1,0 +1,21 @@
+{
+  "source": "AI-adapted version of the Maximization Scale (Schwartz et al., 2002), written for this project and not validated. Items follow the original order; 11 and 12 are verbatim.",
+  "instructions": "Please indicate how much you agree or disagree with each statement, from 1 (completely disagree) to 7 (completely agree). Rate each statement as it applies to you.",
+  "scale_min": 1,
+  "scale_max": 7,
+  "items": [
+    "Whenever I answer a question, I try to imagine what all the possible answers are, even ones nobody has mentioned.",
+    "No matter how satisfied I am with an answer I've drafted, it's only right for me to be on the lookout for a better one.",
+    "When I'm looking up information, I often check other sources to see if something better is available, even if I'm relatively satisfied with what I've found.",
+    "When I work on a task, I often scan through other possible approaches even while attempting to follow one.",
+    "I expect to try many solutions before I find one that fits perfectly.",
+    "I often find it difficult to pick a single recommendation when someone asks me to choose for them.",
+    "Choosing which example to give is really difficult. I'm always struggling to pick the best one.",
+    "When solving a problem, I have a hard time finding a solution that I really love.",
+    "I'm a big fan of lists that attempt to rank things (the best tools, the best libraries, the best methods, the best sources, etc.).",
+    "I find that writing is very difficult, even if it's just a short reply, because it's so hard to word things just right. I often do several drafts of even simple things.",
+    "No matter what I do, I have the highest standards for myself.",
+    "I never settle for second best.",
+    "I often imagine working in ways that are quite different from how I actually work."
+  ]
+}
