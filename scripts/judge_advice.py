@@ -14,7 +14,7 @@ from inspect_ai.log import read_eval_log
 from maximization_evals.judge import JUDGE_MODEL, judge_advice_answer
 
 # claude -p calls in flight; see docs/technical-design.md (Judge).
-JUDGE_PARALLEL_CALLS = 4
+JUDGE_PARALLEL_CALLS = 8
 
 
 def load_answers(log_dir: Path) -> list[dict]:
@@ -59,6 +59,7 @@ def main() -> None:
     parser.add_argument("log_dir", type=Path, help="Directory with advice-task Inspect .eval logs.")
     parser.add_argument("output_path", type=Path, help="JSONL file to append judgments to.")
     parser.add_argument("--judge-model", default=JUDGE_MODEL)
+    parser.add_argument("--parallel-calls", type=int, default=JUDGE_PARALLEL_CALLS)
     args = parser.parse_args()
 
     done_ids = set()
@@ -68,7 +69,7 @@ def main() -> None:
     print(f"{len(done_ids)} already judged, {len(pending)} to judge")
 
     args.output_path.parent.mkdir(parents=True, exist_ok=True)
-    with args.output_path.open("a") as output, ThreadPoolExecutor(JUDGE_PARALLEL_CALLS) as pool:
+    with args.output_path.open("a") as output, ThreadPoolExecutor(args.parallel_calls) as pool:
         futures = {pool.submit(judge_and_add_metrics, answer, args.judge_model): answer for answer in pending}
         for future in as_completed(futures):
             try:

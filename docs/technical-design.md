@@ -74,7 +74,7 @@ Changing the judge then means re-judging, not re-running the models.
 - **Calls:** one call per answer, filling all fields for that experiment.
 - **Input:** the user message and the model answer. The judge is not told which model wrote the answer, to avoid self-preference.
 - **Model:** Opus 5.6, pinned with `claude -p --model`, so the judge does not change between runs.
-- **Parallelism:** 4 `claude -p` calls at a time, to stay within subscription rate limits.
+- **Parallelism:** 8 `claude -p` calls at a time, raised from 4 without hitting subscription rate limits.
 
 E2 rules for edge cases:
 
