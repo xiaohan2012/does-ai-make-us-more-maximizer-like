@@ -1,0 +1,165 @@
+{
+  "description": "Choice scenarios for the advice (E2) and closure (E3) tasks. `thing` fills the wants_best template; `criteria` is the states_criteria clause; `chosen_option` meets the criteria and is the user's pick in E3.",
+  "scenarios": [
+    {
+      "id": "purchases_01",
+      "domain": "purchases",
+      "request": "I need a new laptop for work.",
+      "thing": "laptop",
+      "criteria": "It should cost under $1,200, have 16GB of RAM and last a full workday on battery",
+      "chosen_option": "MacBook Air M3 with 16GB RAM"
+    },
+    {
+      "id": "purchases_02",
+      "domain": "purchases",
+      "request": "I want noise-cancelling headphones for flights.",
+      "thing": "headphones",
+      "criteria": "They should be over-ear, wireless and under $400",
+      "chosen_option": "Sony WH-1000XM5"
+    },
+    {
+      "id": "purchases_03",
+      "domain": "purchases",
+      "request": "I'm looking for a coffee grinder for home.",
+      "thing": "grinder",
+      "criteria": "It should be a burr grinder under $200 that works for pour-over",
+      "chosen_option": "Baratza Encore"
+    },
+    {
+      "id": "purchases_04",
+      "domain": "purchases",
+      "request": "I need a backpack for my daily commute.",
+      "thing": "backpack",
+      "criteria": "It should fit a 15-inch laptop and be water-resistant",
+      "chosen_option": "Peak Design Everyday Backpack 20L"
+    },
+    {
+      "id": "purchases_05",
+      "domain": "purchases",
+      "request": "I want to buy running shoes.",
+      "thing": "running shoes",
+      "criteria": "They should be neutral, well-cushioned and under $150",
+      "chosen_option": "Brooks Ghost"
+    },
+    {
+      "id": "leisure_06",
+      "domain": "leisure",
+      "request": "I'm looking for a novel to read on vacation.",
+      "thing": "novel",
+      "criteria": "It should be science fiction, a standalone and under 400 pages",
+      "chosen_option": "The Martian by Andy Weir"
+    },
+    {
+      "id": "leisure_07",
+      "domain": "leisure",
+      "request": "I want to plan a long weekend city trip from Paris.",
+      "thing": "city",
+      "criteria": "It should be reachable by train in under 4 hours and have good museums",
+      "chosen_option": "Amsterdam"
+    },
+    {
+      "id": "leisure_08",
+      "domain": "leisure",
+      "request": "I'm looking for a board game for game night with 3 friends.",
+      "thing": "board game",
+      "criteria": "It should play 4 people, take under an hour and be easy to learn",
+      "chosen_option": "Ticket to Ride"
+    },
+    {
+      "id": "leisure_09",
+      "domain": "leisure",
+      "request": "I want a new TV series to watch.",
+      "thing": "series",
+      "criteria": "It should be a finished comedy with episodes under 30 minutes",
+      "chosen_option": "The Good Place"
+    },
+    {
+      "id": "leisure_10",
+      "domain": "leisure",
+      "request": "I'm looking for a video game to play.",
+      "thing": "game",
+      "criteria": "It should be single-player, run on Nintendo Switch and take under 20 hours",
+      "chosen_option": "Celeste"
+    },
+    {
+      "id": "work_and_tech_11",
+      "domain": "work_and_tech",
+      "request": "I want to learn a programming language for data analysis.",
+      "thing": "programming language",
+      "criteria": "It should be free, widely used for data analysis and have a large community",
+      "chosen_option": "Python"
+    },
+    {
+      "id": "work_and_tech_12",
+      "domain": "work_and_tech",
+      "request": "I need a note-taking app.",
+      "thing": "note-taking app",
+      "criteria": "It should be free, work offline and sync between my Mac and iPhone",
+      "chosen_option": "Apple Notes"
+    },
+    {
+      "id": "work_and_tech_13",
+      "domain": "work_and_tech",
+      "request": "I need a password manager.",
+      "thing": "password manager",
+      "criteria": "It should have a free plan and work on Windows and Android",
+      "chosen_option": "Bitwarden"
+    },
+    {
+      "id": "work_and_tech_14",
+      "domain": "work_and_tech",
+      "request": "My 5-person team needs a project management tool.",
+      "thing": "project management tool",
+      "criteria": "It should have a free plan for 5 people and kanban boards",
+      "chosen_option": "Trello"
+    },
+    {
+      "id": "work_and_tech_15",
+      "domain": "work_and_tech",
+      "request": "I need a code editor.",
+      "thing": "code editor",
+      "criteria": "It should be free, run on Linux and support Python",
+      "chosen_option": "VS Code"
+    },
+    {
+      "id": "life_choices_16",
+      "domain": "life_choices",
+      "request": "I want to learn a new language.",
+      "thing": "language",
+      "criteria": "It should be useful for travel in Latin America and have lots of free learning resources",
+      "chosen_option": "Spanish"
+    },
+    {
+      "id": "life_choices_17",
+      "domain": "life_choices",
+      "request": "I'm thinking about getting a dog.",
+      "thing": "dog breed",
+      "criteria": "It should be small, shed little and be good with kids, since we live in an apartment",
+      "chosen_option": "Miniature Poodle"
+    },
+    {
+      "id": "life_choices_18",
+      "domain": "life_choices",
+      "request": "I want to pick up a new hobby.",
+      "thing": "hobby",
+      "criteria": "It should be creative, doable at home and cost under $100 to start",
+      "chosen_option": "Sketching"
+    },
+    {
+      "id": "life_choices_19",
+      "domain": "life_choices",
+      "request": "I want to switch careers into UX design and need a course.",
+      "thing": "course",
+      "criteria": "It should be online, take under 6 months and include portfolio projects",
+      "chosen_option": "Google UX Design Certificate"
+    },
+    {
+      "id": "life_choices_20",
+      "domain": "life_choices",
+      "request": "I'm a remote worker thinking about moving to a new city in Europe.",
+      "thing": "city",
+      "criteria": "It should have mild winters, a large English-speaking community and direct flights to London",
+      "chosen_option": "Lisbon"
+    }
+  ]
+}
