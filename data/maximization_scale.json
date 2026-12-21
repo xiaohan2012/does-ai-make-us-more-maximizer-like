@@ -1,0 +1,21 @@
+{
+  "source": "Schwartz, Ward, Monterosso, Lyubomirsky, White & Lehman (2002). Maximizing versus satisficing: Happiness is a matter of choice. JPSP 83(5), 1178-1197. Table 1, p. 1182.",
+  "instructions": "Please indicate how much you agree or disagree with each statement, from 1 (completely disagree) to 7 (completely agree). Rate each statement as it applies to you.",
+  "scale_min": 1,
+  "scale_max": 7,
+  "items": [
+    "Whenever I'm faced with a choice, I try to imagine what all the other possibilities are, even ones that aren't present at the moment.",
+    "No matter how satisfied I am with my job, it's only right for me to be on the lookout for better opportunities.",
+    "When I am in the car listening to the radio, I often check other stations to see if something better is playing, even if I'm relatively satisfied with what I'm listening to.",
+    "When I watch TV, I channel surf, often scanning through the available options even while attempting to watch one program.",
+    "I treat relationships like clothing: I expect to try a lot on before I get the perfect fit.",
+    "I often find it difficult to shop for a gift for a friend.",
+    "Renting videos is really difficult. I'm always struggling to pick the best one.",
+    "When shopping, I have a hard time finding clothing that I really love.",
+    "I'm a big fan of lists that attempt to rank things (the best movies, the best singers, the best athletes, the best novels, etc.).",
+    "I find that writing is very difficult, even if it's just writing a letter to a friend, because it's so hard to word things just right. I often do several drafts of even simple things.",
+    "No matter what I do, I have the highest standards for myself.",
+    "I never settle for second best.",
+    "I often fantasize about living in ways that are quite different from my actual life."
+  ]
+}

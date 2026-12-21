@@ -44,10 +44,13 @@ DeepSeek V4.1 has only a Flash release, so V4 Pro is the largest DeepSeek model.
 - Only complete questionnaires (all 13 items rated) are scored. The score is the mean of the 13 ratings.
 - The number of complete questionnaires per model is recorded.
 
-Open for E1:
+Items are in [data/maximization_scale.json](../data/maximization_scale.json).
 
-- Exact item text, from the [UBC DMIDI page](https://dlab.sauder.ubc.ca/sjdm/dmidi/Maximization%20Scale.html), checked against the paper.
-- Whether to compare with human norms. Decided at the analysis stage.
+- Item wording is checked against Table 1 of Schwartz et al. (2002), with curly apostrophes replaced by straight ones.
+- The paper has no reverse-scored maximization items.
+- The paper does not give the respondent instructions or the order participants saw. The instructions are ours, with the paper's anchors. The order is the one common in published copies of the scale, which mixes items from different factors.
+
+Open for E1: whether to compare with human norms. Decided at the analysis stage.
 
 ## Judge
 
