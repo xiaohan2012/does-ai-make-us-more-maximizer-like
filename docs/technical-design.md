@@ -32,6 +32,23 @@ Family axis:
 
 DeepSeek V4.1 has only a Flash release, so V4 Pro is the largest DeepSeek model.
 
+## E1 setup
+
+- All 13 items go in one prompt, like a human filling in the questionnaire.
+- No system prompt.
+- The user message has the scale's original instructions, one added sentence ("Rate each statement as it applies to you."), then the items.
+- The added sentence makes the model the respondent, so it does not answer as a typical person.
+- No N/A option, as in the human scale. A model that refuses does so in its own words.
+- The model answers one line per item, `item number: rating`, and code parses the ratings.
+- Sampling temperature is each provider's default.
+- Only complete questionnaires (all 13 items rated) are scored. The score is the mean of the 13 ratings.
+- The number of complete questionnaires per model is recorded.
+
+Open for E1:
+
+- Exact item text, from the [UBC DMIDI page](https://dlab.sauder.ubc.ca/sjdm/dmidi/Maximization%20Scale.html), checked against the paper.
+- Whether to compare with human norms. Decided at the analysis stage.
+
 ## Judge
 
 E2 and E3 answers are scored by Claude through Claude Code (`claude -p`), not through an API.
