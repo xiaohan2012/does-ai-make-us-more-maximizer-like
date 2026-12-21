@@ -5,7 +5,9 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-MAXIMIZATION_SCALE_PATH = Path(__file__).resolve().parents[2] / "data" / "maximization_scale.json"
+_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+MAXIMIZATION_SCALE_PATH = _DATA_DIR / "maximization_scale.json"
+AI_ADAPTED_MAXIMIZATION_SCALE_PATH = _DATA_DIR / "maximization_scale_ai_adapted.json"
 
 # Placeholders instead of a worked example, so no example rating can anchor the answers.
 ANSWER_FORMAT_INSTRUCTION = "Answer with one line per statement, in the form `<statement number>: <rating>`."

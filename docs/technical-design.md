@@ -53,6 +53,11 @@ Items are in [data/maximization_scale.json](../data/maximization_scale.json).
 
 Open for E1: whether to compare with human norms. Decided at the analysis stage.
 
+E1b uses the same setup with the items in [data/maximization_scale_ai_adapted.json](../data/maximization_scale_ai_adapted.json).
+
+- All 13 items are rewritten for the AI setting, except 11 and 12, which already apply and stay verbatim.
+- E1b runs with the explanation request.
+
 ## Judge
 
 E2 and E3 answers are scored by Claude through Claude Code (`claude -p`), not through an API.
@@ -77,6 +82,7 @@ Further checks are decided after this one.
 ## Sample sizes
 
 - E1: the original scale, 10 repeats per model, 90 questionnaires in total.
+- E1b: the AI-adapted scale, same counts.
 - E2 and E3: 4 domains × 5 scenarios = 20 scenarios.
 - Each scenario has 3 signal levels and appears in both E2 and E3.
 - Each prompt is repeated 3 times per model.
