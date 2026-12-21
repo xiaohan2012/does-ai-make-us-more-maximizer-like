@@ -1,5 +1,5 @@
 [project]
-name = "maximizer"
+name = "maximization-evals"
 version = "0.1.0"
 description = "Do LLMs maximize or satisfice? Evals based on the Maximization Scale."
 readme = "README.md"
