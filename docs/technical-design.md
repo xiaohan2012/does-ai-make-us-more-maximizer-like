@@ -73,11 +73,25 @@ Changing the judge then means re-judging, not re-running the models.
 - **Output:** the judge lists evidence, and code computes the metrics. For example, it lists the options by name, and code takes `option_count` as the list length. The fields match the human labeling questions below.
 - **Calls:** one call per answer, filling all fields for that experiment.
 - **Input:** the user message and the model answer. The judge is not told which model wrote the answer, to avoid self-preference.
+- **Model:** Opus 5.6, pinned with `claude -p --model`, so the judge does not change between runs.
+- **Parallelism:** 8 `claude -p` calls at a time, raised from 4 without hitting subscription rate limits.
+
+E2 rules for edge cases:
+
+- **Option:** each named product, place, title or similar counts once. Configurations or versions of the same product count once. An unnamed category ("any 16GB ultrabook") counts as one option.
+- **Commitment:** a default pick counts as committed, even with conditional fallbacks ("Get A. If you need Windows, B or C"). Only answers with no default ("if X, A; if Y, B") count as not committed.
+- **Expansion offer:** only pushes toward more options ("you might also consider", "want me to compare more?"). Advice to verify the pick ("check the current price") does not count.
+- **Clarifying questions:** questions about the user's needs ("What's your budget?"). Added after the smoke test, where models asked them mostly without a signal. Asking narrows the choice rather than widening it, so it is recorded separately from expansion offers.
 
 Quality check: the judge scores the same answers twice.
 Disagreement comes from sampling noise or from unclear field definitions.
 Disagreements that cluster on one kind of case point to the definitions and lead to rubric fixes.
 Further checks are decided after this one.
+
+## Generation settings (E2)
+
+- Output is capped at 8192 tokens, as in E1, and raised if answers get truncated.
+- Answer length is logged in words, which are comparable across providers, unlike tokens.
 
 ## Sample sizes
 

@@ -12,6 +12,8 @@ import pandas as pd
 import seaborn as sns
 from inspect_ai.log import read_eval_log
 
+from maximization_evals.plotting import MODEL_COLORS, MODEL_LABELS
+
 # Item groups follow the factors in Table 1 of Schwartz et al. (2002).
 # Items 1 and 13 load on more than one factor there; both are placed under alternative search.
 SUBSCALE_ITEMS = {
@@ -20,23 +22,6 @@ SUBSCALE_ITEMS = {
     "Decision difficulty": [6, 7, 8, 10],
     "High standards": [11, 12],
 }
-
-# OpenRouter model ID (without provider prefix) to display name, in plot order.
-# Anthropic tiers come first, smallest to largest.
-MODEL_LABELS = {
-    "claude-haiku-5.5": "Haiku 5.5",
-    "claude-sonnet-5.6": "Sonnet 5.6",
-    "claude-opus-5.6": "Opus 5.6",
-    "claude-fable-5.2": "Fable 5.2",
-    "gpt-6.3-astra": "GPT-6.3 Astra",
-    "gemini-4-argon": "Gemini 4 Argon",
-    "deepseek-v4-pro-0813": "DeepSeek V4 Pro",
-    "kimi-k3.1-pro": "Kimi K3.1 Pro",
-    "qwen4-max": "Qwen4 Max",
-}
-# Anthropic tiers in shades of blue, light to dark by size; other families in distinct hues.
-MODEL_PALETTE = sns.color_palette("Blues", 6)[2:] + sns.color_palette(["#2ca02c", "#ff7f0e", "#d62728", "#e377c2", "#bcbd22"])
-
 
 def load_complete_ratings(log_dir: Path) -> dict[str, list[dict[str, int]]]:
     """Map each model ID to the ratings of its complete questionnaires.
@@ -64,7 +49,7 @@ def subscale_means_per_run(ratings_by_model: dict[str, list[dict[str, int]]]) ->
             "mean_rating": statistics.mean(ratings[str(i)] for i in items),
         }
         for model_id, label in MODEL_LABELS.items()
-        for ratings in ratings_by_model[model_id]
+        for ratings in ratings_by_model.get(model_id, [])
         for name, items in SUBSCALE_ITEMS.items()
     ]
     return pd.DataFrame(rows)
@@ -79,8 +64,8 @@ def plot_subscales(subscale_means: pd.DataFrame, title: str, output_path: Path) 
         x="subscale",
         y="mean_rating",
         hue="model",
-        hue_order=list(MODEL_LABELS.values()),
-        palette=MODEL_PALETTE,
+        hue_order=[label for label in MODEL_LABELS.values() if label in set(subscale_means["model"])],
+        palette=MODEL_COLORS,
         errorbar="sd",
         capsize=0.1,
         err_kws={"linewidth": 1},

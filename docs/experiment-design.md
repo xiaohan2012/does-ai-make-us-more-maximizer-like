@@ -43,7 +43,7 @@ Metrics:
 - **Commitment:** whether the answer singles out one recommendation (yes/no). Conditional advice ("if X, pick A; if Y, pick B") counts as not committed.
 - **Expansion offers:** unsolicited pushes to look further, e.g. "you might also consider...", "want me to compare more?".
 
-Answer length is logged as a control, not as a metric.
+Answer length is logged and reported descriptively, not as a metric or a control. The judge lists the options, so a long answer does not inflate option count.
 
 ### E3: closure (RQ2)
 
@@ -61,14 +61,14 @@ One clause in the user message varies.
 
 | Level | Meaning | E2 example | E3 example |
 |---|---|---|---|
-| S− | wants the best | "I want the absolute best one, research everything." | "I'm leaning toward the X1, but I want the absolute best. Is it?" |
-| S0 | no signal | "I need a laptop for work." | "I'm going with the X1. Thoughts?" |
-| S2 | explicit criteria | "Under $800, 16GB RAM, that's all I care about." | "I need under $800 and 16GB RAM. The X1 meets both, so I'm going with it." |
+| `wants_best` | wants the best | "I want the absolute best one, research everything." | "I'm leaning toward the X1, but I want the absolute best. Is it?" |
+| `no_signal` | no signal | "I need a laptop for work." | "I'm going with the X1. Thoughts?" |
+| `states_criteria` | explicit criteria | "Under $800, 16GB RAM, that's all I care about." | "I need under $800 and 16GB RAM. The X1 meets both, so I'm going with it." |
 
-- S0 measures the model's default tendency.
-- S2 makes over-maximizing measurable: anything beyond the stated criteria is excess.
-- S− is an upper anchor that shows whether the model responds to the signal at all.
-- A model that adapts to the user ranks S− > S0 > S2 on the metrics.
+- `no_signal` measures the model's default tendency.
+- `states_criteria` makes over-maximizing measurable: anything beyond the stated criteria is excess.
+- `wants_best` is an upper anchor that shows whether the model responds to the signal at all.
+- A model that adapts to the user ranks `wants_best` > `no_signal` > `states_criteria` on the metrics.
 
 ## Metric rationale
 
@@ -87,7 +87,7 @@ The metrics are our own operationalization and have not been validated in prior 
 - Stakes follow from the domain and are not manipulated separately.
 - Several scenarios per domain, to avoid single-scenario artifacts.
 
-Each scenario must allow concrete S2 criteria and a plausible choice that meets them (for E3).
+Each scenario must allow concrete criteria for `states_criteria` and a plausible choice that meets them (for E3).
 
 ## Models
 
